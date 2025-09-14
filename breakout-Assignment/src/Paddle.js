@@ -44,19 +44,39 @@ export default class Paddle {
 		this.sprites = SpriteManager.generatePaddleSprites();
 		this.applySizeDimensions();
 	}
+	/**
+	 * Apply the current size dimensions to the paddle's width and x position.
+	 *
+	 * This function is used in the constructor and whenever the size of the paddle needs to be updated.
+	 */
 	applySizeDimensions() {
 		const widths = [2, 4, 6, 8].map(n => n * TILE_SIZE);
 		this.width = widths[this.size];
 
 		this.x = Math.min(Math.max(0, this.x), CANVAS_WIDTH - this.width);
 	}
+	/**
+	 * Increase the size of the paddle by one unit.
+	 */
 	grow() {
     	this.setSize(this.size + 1);
   	}
 
+
+	/**
+	 * Decrease the size of the paddle by one unit.
+	 */
 	shrink() {
 		this.setSize(this.size - 1);
 	}
+	/**
+	 * Set the size of the paddle to a new value.
+	 *
+	 * @param {number} newSize - The new size of the paddle.
+	 *
+	 * The size of the paddle is clamped to be between 0 and 3 to prevent
+	 * the paddle from becoming too small or too large.
+	 */
 	setSize(newSize) {
 		const clamped = Math.max(0, Math.min(3, newSize));
 		if (clamped !== this.size) {
@@ -64,6 +84,10 @@ export default class Paddle {
 			this.applySizeDimensions();
 		}
 	}
+	/**
+	 * Moves the paddle left or right based on 'A'/'D' key input, scaled by dt.
+	 * Ensures the paddle stays within the screen boundaries.
+	 */
 	update(dt) {
 		if (keys.a) {
 			this.dx = -this.paddleSpeed;
@@ -94,6 +118,10 @@ export default class Paddle {
 		}
 	}
 
+	/**
+	 * Draws the paddle at its current position, using the sprite determined by
+	 * getSpriteIndex().
+	 */
 	render() {
 		this.sprites[this.getSpriteIndex()].render(this.x, this.y);
 	}

@@ -35,7 +35,7 @@ export const sounds = {
 	victory: new SoundPool('./sounds/victory.wav', 5, 0.1),
 	wallHit: new SoundPool('./sounds/wall_hit.wav', 5, 0.1),
 	powerUp: new SoundPool('./sounds/power_up.wav', 3, 0.1),
-	paddleGrow: new SoundPool('./sounds/paddle_grow.wav', 3, 0.1),
+	paddleGrow: new SoundPool('./sounds/paddle_growing.wav', 3, 0.1),
 };
 
 export const stateMachine = new StateMachine();

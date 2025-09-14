@@ -111,6 +111,11 @@ export default class SpriteManager {
 
 		return sprites;
 	}
+	/**
+	 * Retrieves extra ball power up sprite from the sprite sheet.
+	 *
+	 * @returns a new sprite of extra balls.
+	 */
 	static generateBallPowerUpSprite() {
 		const x = TILE_SIZE * 8;
 		const y = TILE_SIZE * 12;

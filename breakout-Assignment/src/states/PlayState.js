@@ -32,6 +32,7 @@ export default class PlayState extends State {
 		this.ball = parameters.ball;
 		this.userInterface = parameters.userInterface;
 		this.level = parameters.level;
+		// powerups, balls and running score added here
 		this.powerUps = parameters.powerUps || [];
 		this.balls = [parameters.ball]; 
 		this.runningScore = 0;
@@ -49,6 +50,7 @@ export default class PlayState extends State {
 		 */
 		return this.bricks.every(brick => !brick.inPlay);
 	}
+	// a kinda helper method I use to get the point requirements for sizes 0,1,2,3 respectively
 	requiredPointsForNextSize() { 
 		const req = [50, 100, 200, Infinity];
 		return req[this.paddle.size];
@@ -73,12 +75,12 @@ export default class PlayState extends State {
 		for (let i = this.powerUps.length - 1; i >= 0; i--) {
 			const powerUp = this.powerUps[i];
 			powerUp.update(dt);
-
+			// collected power ups causing us to get 2 more balls
 			if (powerUp.didCollide(this.paddle)) {
 				const base = this.balls[0] ?? this.ball;
 				for (let k = 0; k < 2; k++) {
+					if (this.balls.length == 1 || this.balls.length == 2) sounds.powerUp.play(); 
 					if (this.balls.length >= 3) {
-						sounds.powerUp.play();
 						break;
 					}
 					const b = new Ball();
@@ -110,6 +112,7 @@ export default class PlayState extends State {
 				sounds.paddleHit.play();
 			}
 		}
+		// check every single ball vs every single brick
 		for (const ball of this.balls) {
 			for (const brick of this.bricks) {
 				if (brick.inPlay && ball.didCollide(brick)) {
@@ -148,7 +151,7 @@ export default class PlayState extends State {
 				this.balls.splice(i, 1);
 			}
 		}
-		// no balls :(
+		// no balls :( lose health
 		if (this.balls.length === 0) {
 			this.health--;
 			this.paddle.shrink();
@@ -190,9 +193,11 @@ export default class PlayState extends State {
 	render() {
 		this.userInterface.render();
 		this.paddle.render();
+		// rendering all the balls
 		for (const ball of this.balls) {
 			ball.render();
 		}
+		// rendering any powerups
 		this.powerUps.forEach(p => p.render());
 
 		this.bricks.forEach((brick) => {
